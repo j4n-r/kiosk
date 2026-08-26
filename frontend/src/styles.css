@@ -1,0 +1,131 @@
+:root {
+  color: #f7f4ed;
+  background: #101c2c;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 85% 15%, rgb(42 178 155 / 25%), transparent 30%),
+    linear-gradient(135deg, #101c2c, #172b41 65%, #153d42);
+  content: '';
+}
+
+.kiosk {
+  display: grid;
+  min-height: 100vh;
+  padding: clamp(2rem, 5vw, 5rem);
+  grid-template-rows: auto 1fr auto;
+  gap: 3rem;
+}
+
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  letter-spacing: -0.06em;
+}
+
+.eyebrow {
+  margin-bottom: 0.6rem;
+  color: #68d8c5;
+  font-size: clamp(0.8rem, 1.4vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.clock {
+  display: grid;
+  text-align: right;
+}
+
+.clock strong {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.clock span,
+footer {
+  color: #b9c8d4;
+}
+
+.announcement {
+  align-self: center;
+  max-width: 70rem;
+  padding-left: clamp(1.5rem, 3vw, 3rem);
+  border-left: 0.4rem solid #f3ad50;
+}
+
+.announcement h2 {
+  margin-bottom: 1.2rem;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.announcement > p:last-child {
+  color: #dce5eb;
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  line-height: 1.45;
+}
+
+.pagination {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.pagination span {
+  width: 2.5rem;
+  height: 0.3rem;
+  border-radius: 1rem;
+  background: #526577;
+}
+
+.pagination .active {
+  background: #68d8c5;
+}
+
+.message {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+}
+
+@media (max-width: 650px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .clock {
+    text-align: left;
+  }
+}
