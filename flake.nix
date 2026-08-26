@@ -79,26 +79,23 @@
         virtualenv = pythonSet.mkVirtualEnv "backend" uvWorkspace.deps.all;
 
         backendEnv = (pythonSets system).mkVirtualEnv "backend" uvWorkspace.deps.default;
+        backendTestEnv = (pythonSets system).mkVirtualEnv "backend-tests" uvWorkspace.deps.groups;
+
+        backendPkg = pkgs.callPackage nix/backend.nix { inherit backendEnv backendTestEnv; };
+        frontendPkg = pkgs.callPackage nix/frontend.nix { inherit pnpm; };
+
       in
       {
         packages = {
-          frontend = pkgs.callPackage nix/frontend.nix { inherit pnpm pkgs; };
-          backend = pkgs.writeShellApplication {
-            name = "backend";
-            text = ''
-              exec ${backendEnv}/bin/uvicorn \
-              --app-dir ${./backend} \
-              "$@" \
-              app.main:app
-            '';
-          };
+          frontend = frontendPkg.frontend;
+          backend = backendPkg.backend;
         };
-
+        checks = {
+          frontend = frontendPkg.test;
+          backend = backendPkg.test;
+        };
         devShells = {
           default = pkgs.mkShell {
-            inputsFrom = [
-              self.packages.${system}.frontend
-            ];
             packages = [
               virtualenv
               pnpm
