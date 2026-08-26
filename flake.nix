@@ -20,7 +20,6 @@
       inputs.uv2nix.follows = "uv2nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
   outputs =
@@ -43,7 +42,6 @@
         builtins.foldl' (
           a: s: a // builtins.mapAttrs (k: v: (a.${k} or { }) // { ${s} = v; }) (f s)
         ) { } systems;
-
     in
     eachSystem systems (
       system:
@@ -80,11 +78,20 @@
         pythonSet = (pythonSets system).overrideScope editableOverlay;
         virtualenv = pythonSet.mkVirtualEnv "backend" uvWorkspace.deps.all;
 
+        backendEnv = (pythonSets system).mkVirtualEnv "backend" uvWorkspace.deps.default;
       in
       {
         packages = {
-          frontend = pkgs.callPackage ./nix/frontend.nix {};
-          backend = (pythonSets system).mkVirtualEnv "backend" uvWorkspace.deps.default;
+          frontend = pkgs.callPackage nix/frontend.nix { inherit pnpm pkgs; };
+          backend = pkgs.writeShellApplication {
+            name = "backend";
+            text = ''
+              exec ${backendEnv}/bin/uvicorn \
+              --app-dir ${./backend} \
+              "$@" \
+              app.main:app
+            '';
+          };
         };
 
         devShells = {

@@ -1,9 +1,12 @@
-{ pkgs,pnpm, ... }:
-
+{
+  pkgs,
+  pnpm,
+  ...
+}:
 pkgs.stdenv.mkDerivation (finalAttrs: {
   pname = "frontend";
   version = "0.0.1";
-  src = ./frontend;
+  src = ../frontend;
 
   nativeBuildInputs = [
     pkgs.nodejs
