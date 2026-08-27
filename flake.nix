@@ -83,17 +83,7 @@
         backendPkg = pkgs.callPackage nix/backend.nix { inherit backendEnv backendTestEnv; };
         frontendPkg = pkgs.callPackage nix/frontend.nix { inherit pnpm; };
 
-      in
-      {
-        packages = {
-          frontend = frontendPkg.frontend;
-          backend = backendPkg.backend;
-        };
-        checks = {
-          frontend = frontendPkg.test;
-          backend = backendPkg.test;
-        };
-        devShells = {
+        shellOutputs = {
           default = pkgs.mkShell {
             packages = [
               virtualenv
@@ -112,6 +102,25 @@
               export REPO_ROOT=$(git rev-parse --show-toplevel)
             '';
           };
+
+        };
+
+      in
+      {
+        packages = {
+          frontend = frontendPkg.build;
+          backend = backendPkg.build;
+        };
+        checks = {
+          frontendBuild = frontendPkg.build;
+          frontendTest = frontendPkg.test;
+          backendBuild = backendPkg.build;
+          backendTest = backendPkg.test;
+          shell = shellOutputs.default;
+
+        };
+        devShells = {
+          default = shellOutputs.default;
         };
       }
     );

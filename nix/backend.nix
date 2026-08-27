@@ -4,8 +4,9 @@
   stdenvNoCC,
   backendTestEnv,
   ...
-}: {
-  backend = writeShellApplication {
+}:
+{
+  build = writeShellApplication {
     name = "backend";
     text = ''
       exec ${backendEnv}/bin/uvicorn \

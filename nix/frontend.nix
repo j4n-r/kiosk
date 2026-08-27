@@ -7,7 +7,7 @@
   ...
 }:
 rec {
-  frontend = stdenv.mkDerivation (finalAttrs: {
+  build = stdenv.mkDerivation (finalAttrs: {
     pname = "frontend";
     version = "0.0.1";
     src = ../frontend;
@@ -31,7 +31,7 @@ rec {
       cp -r dist/. "$out/"
     '';
   });
-  test = frontend.overrideAttrs {
+  test = build.overrideAttrs {
     buildPhase = ''
       runHook preBuild
       pnpm test
