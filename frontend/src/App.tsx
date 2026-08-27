@@ -85,7 +85,7 @@ export default function App() {
       </section>
 
       <footer>
-        <span>Community information kiosk</span>
+        <span>Your community information kiosk</span>
         <div className="pagination" aria-label="Announcement position">
           {content.announcements.map((item, index) => (
             <span
